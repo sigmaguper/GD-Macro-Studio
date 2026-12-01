@@ -1,0 +1,36 @@
+{
+  "geode": "v5.0.0",
+  "gd": {
+    "win": "2.2074",
+    "android": "2.2074"
+  },
+  "id": "sigmagd.macro-studio",
+  "name": "GD Macro Studio",
+  "version": "0.1.0",
+  "developer": "Macro Studio contributors",
+  "description": "A modular macro recording and analysis toolkit for Geometry Dash.",
+  "tags": [
+    "utility",
+    "gameplay"
+  ],
+  "settings": {
+    "floating-button": {
+      "name": "Floating button",
+      "description": "Show the Macro Studio launcher in menus.",
+      "type": "bool",
+      "default": true
+    },
+    "hide-in-level": {
+      "name": "Hide floating button during gameplay",
+      "description": "Hide only the launcher visual while a level is active.",
+      "type": "bool",
+      "default": true
+    },
+    "pause-button": {
+      "name": "Pause menu button",
+      "description": "Add a Macro Studio button to the pause menu.",
+      "type": "bool",
+      "default": true
+    }
+  }
+}
