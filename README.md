@@ -2,26 +2,26 @@
 
 This is an initial source scaffold, not a finished macro bot and not yet a tested `.geode` release.
 
+## Target environment
+
+- Geometry Dash: **2.2091 (Android)**
+- Geode: **v6.1.0**
+- Android ABI: **arm64-v8a (Android64)**
+
+These values match the target environment reported by the project owner. Geode v6.1.0 is an official stable release with Android32 and Android64 packages.
+
 ## Build
 
-Install the Geode CLI, a matching Geode SDK, CMake, Git, and the platform toolchain.
-
-```sh
-geode build
-```
-
-For Android, install the Android NDK and the matching Geode Android binaries, then build for the correct ABI:
+Use the Geode CLI and SDK v6.1.0, CMake, Git, and the Android NDK. Install matching Android64 SDK binaries, then build:
 
 ```sh
 geode sdk install-binaries -p android64
 geode build -p android64
 ```
 
-Use `android32` only if the target Geometry Dash/Geode installation is 32-bit.
-
 ## Important
 
-- The metadata currently targets the GD 2.2074 / Geode v5 line as a starter template. Change it to match the exact installed Geometry Dash and Geode versions before building.
+- The metadata targets Android GD 2.2091 and Geode v6.1.0. The source has not yet been compiled or tested against this environment.
 - The floating launcher is attached to the main menu layer, so it is naturally absent while a level is active.
 - The pause button uses defensive node lookup. The pause-menu node ID can differ between game versions and must be checked in-game.
 - Recorder data is currently in-memory only. No binary format adapter is claimed as implemented.
