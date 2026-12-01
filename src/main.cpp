@@ -1,26 +1,87 @@
 #include <Geode/Geode.hpp>
 #include <Geode/modify/MenuLayer.hpp>
 #include <Geode/modify/PauseLayer.hpp>
+#include <gdm/MacroRecorder.hpp>
 
 using namespace geode::prelude;
 
 namespace {
-bool g_studioOpen = false;
+gdm::MacroRecorder g_recorder;
 
-void openStudioInfo() {
-    FLAlertLayer::create(
-        "GD Macro Studio",
-        "Project foundation loaded. Recorder, playback, format adapters, "
-        "and renderer are being implemented in separate modules.",
-        "Close"
-    )->show();
+void showStudio();
+void showRecorder();
+void showTimeline();
+
+void showTimeline() {
+    auto const& events = g_recorder.document().events;
+    auto message = fmt::format(
+        "Macro: {}\nRecorded events: {}\n\n"
+        "The timeline view is ready for recorded event data. "
+        "Live game-input capture is the next implementation step.",
+        g_recorder.document().name,
+        events.size()
+    );
+    createQuickPopup(
+        "GD Macro Studio - Timeline", message, "Back", "Close",
+        [](FLAlertLayer*, bool back) {
+            if (back) showStudio();
+        }
+    );
+}
+
+void showRecorder() {
+    auto recording = g_recorder.isRecording();
+    auto const& events = g_recorder.document().events;
+    auto message = fmt::format(
+        "RECORDER\nStatus: {}\nEvents: {}\n\n"
+        "This build provides the recorder controls and session state. "
+        "Automatic capture of Geometry Dash input is not connected yet.",
+        recording ? "RECORDING" : "STOPPED",
+        events.size()
+    );
+    createQuickPopup(
+        "GD Macro Studio - Recorder", message,
+        recording ? "Stop" : "Start", "Back",
+        [](FLAlertLayer*, bool action) {
+            if (action) {
+                if (g_recorder.isRecording()) {
+                    g_recorder.stop();
+                    Notification::create("Recording stopped", NotificationIcon::Success)->show();
+                } else {
+                    g_recorder.start();
+                    Notification::create("Recording started", NotificationIcon::Info)->show();
+                }
+                showRecorder();
+            } else {
+                showStudio();
+            }
+        }
+    );
+}
+
+void showStudio() {
+    auto message = fmt::format(
+        "GD MACRO STUDIO\n\n"
+        "Recorder: {}\n"
+        "Events in session: {}\n\n"
+        "Choose a workspace. Playback and file-format import/export "
+        "will be enabled after their engines are implemented.",
+        g_recorder.isRecording() ? "Recording" : "Ready",
+        g_recorder.document().events.size()
+    );
+    createQuickPopup(
+        "GD Macro Studio", message, "Recorder", "Timeline",
+        [](FLAlertLayer*, bool selected) {
+            if (selected) showRecorder();
+            else showTimeline();
+        }
+    );
 }
 }
 
 class $modify(GDMacroMenuLayer, MenuLayer) {
     bool init() {
         if (!MenuLayer::init()) return false;
-
         if (!Mod::get()->getSettingValue<bool>("floating-button")) return true;
 
         auto menu = CCMenu::create();
@@ -42,14 +103,13 @@ class $modify(GDMacroMenuLayer, MenuLayer) {
     }
 
     void onOpenStudio(CCObject*) {
-        openStudioInfo();
+        showStudio();
     }
 };
 
 class $modify(GDMacroPauseLayer, PauseLayer) {
     void customSetup() {
         PauseLayer::customSetup();
-
         if (!Mod::get()->getSettingValue<bool>("pause-button")) return;
 
         auto menu = this->getChildByID("left-button-menu");
@@ -70,6 +130,6 @@ class $modify(GDMacroPauseLayer, PauseLayer) {
     }
 
     void onOpenStudio(CCObject*) {
-        openStudioInfo();
+        showStudio();
     }
 };
