@@ -1,5 +1,9 @@
 # GD Macro Studio — prototype 0.1.0
 
+<p align="center">
+  <img src="logo.png" alt="GD Macro Studio logo" width="220" />
+</p>
+
 This is an initial source scaffold, not a finished macro bot and not yet a tested `.geode` release.
 
 ## Target environment
