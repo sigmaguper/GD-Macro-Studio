@@ -88,7 +88,7 @@ public class OverlayService extends Service implements Choreographer.FrameCallba
         Intent open = new Intent(this, MainActivity.class);
         PendingIntent pending = PendingIntent.getActivity(this, 0, open,
                 PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0));
-        Notification notification = new Notification.Builder(this, Build.VERSION.SDK_INT >= 26 ? channelId : "")
+        Notification notification = new Notification.Builder(this, channelId)
                 .setContentTitle("Sigma Monitor работает")
                 .setContentText("Плавающий виджет показателей активен")
                 .setSmallIcon(android.R.drawable.ic_menu_info_details)
