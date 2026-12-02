@@ -1,21 +1,17 @@
-# Sigma FPS Monitor
+# Sigma Monitor
 
-A lightweight Android app with a live frame-cadence display, rolling graph, min/max values, frame-time readout, and a movable floating overlay.
+Android overlay for selected live device metrics.
+
+## Features
+- Small fixed overlay in the upper-right corner.
+- Independent switches for FPS, CPU load, GPU load, CPU/GPU temperature, and RAM.
+- Android asks for the Display over other apps permission when the overlay is enabled.
+- RAM usage uses Android ActivityManager.
+- CPU load is estimated from /proc/stat when readable.
+- CPU/GPU temperature and GPU utilization are best-effort sysfs reads and may be unavailable on some firmware.
+
+## Important measurement limits
+The FPS value is the frame cadence of the overlay itself, not the FPS of another game. A regular Android app cannot reliably inspect another app's rendered FPS through public SDK APIs. GPU and thermal sensor access depends on kernel and vendor permissions; unavailable readings are shown as n/d rather than fabricated.
 
 ## Build
-
-The Android project is in this directory. GitHub Actions builds a debug APK on pushes to this branch and on manual workflow dispatch.
-
-The APK is uploaded as the workflow artifact **Sigma-FPS-Monitor-debug**.
-
-## Measurement limits
-
-Android's public SDK does not let a normal third-party app read the real FPS of another app or game. This project measures the frame cadence of its own UI/overlay using Choreographer. The DISPLAY value is the screen's reported refresh rate, not the game's FPS.
-
-The overlay requires the Android permission **Display over other apps**. It can be moved by dragging it. Stop the overlay by force-stopping the app or using Android's app settings.
-
-## Requirements
-
-- Android 8.0 (API 26) or newer
-- JDK 17 for building
-- Android SDK platform 35
+Pushes to the sigma-fps-monitor branch build a debug APK. The workflow uploads an artifact and publishes the APK as the Sigma Monitor v1.1.0 GitHub release asset.
