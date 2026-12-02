@@ -1,6 +1,6 @@
 package app.sigma.fpsmonitor;
 
-import android.app.Service;
+import android.app.Service;\nimport android.app.Notification;\nimport android.app.NotificationChannel;\nimport android.app.NotificationManager;\nimport android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
@@ -41,7 +41,7 @@ public class OverlayService extends Service implements Choreographer.FrameCallba
 
     @Override public void onCreate() {
         super.onCreate();
-        wm = (WindowManager) getSystemService(WINDOW_SERVICE);
+        startMonitorNotification();\n        wm = (WindowManager) getSystemService(WINDOW_SERVICE);
         badge = new TextView(this);
         badge.setTextColor(Color.WHITE);
         badge.setTextSize(11);
@@ -75,6 +75,27 @@ public class OverlayService extends Service implements Choreographer.FrameCallba
         active = true;
         Choreographer.getInstance().postFrameCallback(this);
         handler.post(refresh);
+    }
+
+    private void startMonitorNotification() {
+        String channelId = "sigma_monitor";
+        NotificationManager manager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel = new NotificationChannel(channelId, "Sigma Monitor", NotificationManager.IMPORTANCE_LOW);
+            channel.setDescription("Плавающий системный монитор активен");
+            manager.createNotificationChannel(channel);
+        }
+        Intent open = new Intent(this, MainActivity.class);
+        PendingIntent pending = PendingIntent.getActivity(this, 0, open,
+                PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 23 ? PendingIntent.FLAG_IMMUTABLE : 0));
+        Notification notification = new Notification.Builder(this, Build.VERSION.SDK_INT >= 26 ? channelId : "")
+                .setContentTitle("Sigma Monitor работает")
+                .setContentText("Плавающий виджет показателей активен")
+                .setSmallIcon(android.R.drawable.ic_menu_info_details)
+                .setContentIntent(pending)
+                .setOngoing(true)
+                .build();
+        startForeground(41, notification);
     }
 
     private boolean enabled(String key, boolean fallback) {
