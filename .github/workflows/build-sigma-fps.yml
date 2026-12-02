@@ -43,15 +43,15 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Sigma-Monitor-v1.1.0
+          name: Sigma-Monitor-v1.1.1
           path: sigma-fps-monitor/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
       - name: Publish APK release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: sigma-monitor-v1.1.0
-          name: Sigma Monitor v1.1.0
+          tag_name: sigma-monitor-v1.1.1
+          name: Sigma Monitor v1.1.1
           target_commitish: ${{ github.sha }}
           make_latest: true
           overwrite_files: true
