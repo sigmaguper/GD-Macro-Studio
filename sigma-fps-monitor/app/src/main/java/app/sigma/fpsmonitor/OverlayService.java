@@ -1,6 +1,10 @@
 package app.sigma.fpsmonitor;
 
-import android.app.Service;\nimport android.app.Notification;\nimport android.app.NotificationChannel;\nimport android.app.NotificationManager;\nimport android.app.PendingIntent;
+import android.app.Service;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
@@ -41,7 +45,8 @@ public class OverlayService extends Service implements Choreographer.FrameCallba
 
     @Override public void onCreate() {
         super.onCreate();
-        startMonitorNotification();\n        wm = (WindowManager) getSystemService(WINDOW_SERVICE);
+        startMonitorNotification();
+        wm = (WindowManager) getSystemService(WINDOW_SERVICE);
         badge = new TextView(this);
         badge.setTextColor(Color.WHITE);
         badge.setTextSize(11);
@@ -104,11 +109,16 @@ public class OverlayService extends Service implements Choreographer.FrameCallba
 
     private String buildText() {
         StringBuilder out = new StringBuilder();
-        if (enabled("metric_fps", true)) out.append("FPS  ").append(fps).append('\n');
-        if (enabled("metric_cpu", false)) out.append("CPU  ").append(MetricsReader.cpuUsage()).append('\n');
-        if (enabled("metric_gpu", false)) out.append("GPU  ").append(MetricsReader.gpuUsage()).append('\n');
-        if (enabled("metric_cpu_temp", false)) out.append("CPU T  ").append(MetricsReader.temperature(false)).append('\n');
-        if (enabled("metric_gpu_temp", false)) out.append("GPU T  ").append(MetricsReader.temperature(true)).append('\n');
+        if (enabled("metric_fps", true)) out.append("FPS  ").append(fps).append('
+');
+        if (enabled("metric_cpu", false)) out.append("CPU  ").append(MetricsReader.cpuUsage()).append('
+');
+        if (enabled("metric_gpu", false)) out.append("GPU  ").append(MetricsReader.gpuUsage()).append('
+');
+        if (enabled("metric_cpu_temp", false)) out.append("CPU T  ").append(MetricsReader.temperature(false)).append('
+');
+        if (enabled("metric_gpu_temp", false)) out.append("GPU T  ").append(MetricsReader.temperature(true)).append('
+');
         if (enabled("metric_ram", false)) out.append("RAM  ").append(MetricsReader.ram(this));
         String text = out.toString().trim();
         return text.isEmpty() ? "SIGMA  •  OFF" : text;
