@@ -1,33 +1,40 @@
-# GD Macro Studio — prototype 0.1.0
+# Sigma Monitor
 
-<p align="center">
-  <img src="logo.png" alt="GD Macro Studio logo" width="220" />
-</p>
+Лёгкое Android-приложение с компактной плавающей панелью системных показателей.
 
-This is an initial source scaffold, not a finished macro bot and not yet a tested `.geode` release.
+## APK
 
-## Target environment
+**Sigma Monitor v1.1.1**
 
-- Geometry Dash: **2.2091 (Android)**
-- Geode: **v6.1.0**
-- Android ABI: **arm64-v8a (Android64)**
+[Скачать APK](https://github.com/sigmaguper/GD-Macro-Studio/releases/download/sigma-monitor-v1.1.1/app-debug.apk)
 
-These values match the target environment reported by the project owner. Geode v6.1.0 is an official stable release with Android32 and Android64 packages.
+[Страница релиза](https://github.com/sigmaguper/GD-Macro-Studio/releases/tag/sigma-monitor-v1.1.1)
 
-## Build
+APK собран через GitHub Actions. Это debug-сборка, не релизная подпись Google Play.
 
-Use the Geode CLI and SDK v6.1.0, CMake, Git, and the Android NDK. Install matching Android64 SDK binaries, then build:
+## Возможности
 
-```sh
-geode sdk install-binaries -p android64
-geode build -p android64
-```
+- Плавающая панель поверх других приложений.
+- Независимое включение и выключение показателей FPS, CPU, GPU, температуры CPU/GPU и RAM.
+- Запуск и остановка панели из приложения.
+- Запрос разрешения Android на отображение поверх других приложений.
+- Уведомление foreground-сервиса во время работы панели.
 
-## Important
+## Важные ограничения
 
-- The metadata targets Android GD 2.2091 and Geode v6.1.0. The source has not yet been compiled or tested against this environment.
-- The floating launcher is attached to the main menu layer, so it is naturally absent while a level is active.
-- The pause button uses defensive node lookup. The pause-menu node ID can differ between game versions and must be checked in-game.
-- Recorder data is currently in-memory only. No binary format adapter is claimed as implemented.
-- Noclip, speedhack, TPS forcing, and automated completion are not implemented in this scaffold.
-- Macro playback and test modifiers must be clearly disclosed in any exported run; macro completions are not legitimate personal completions or leaderboard records.
+- FPS в этой версии рассчитывается по частоте кадров самой плавающей панели. Это **не фактический FPS игры или другого запущенного приложения**.
+- Доступность показателей GPU и температуры зависит от ядра, прошивки и разрешений на чтение системных датчиков. Если данные недоступны, приложение показывает «н/д».
+- Значения CPU и RAM являются системными оценками и могут обновляться с задержкой.
+- Сборка прошла CI, но это не заменяет проверку на физическом устройстве.
+
+## Установка
+
+1. Скачайте APK по ссылке выше.
+2. Разрешите установку приложений из выбранного источника, если Android запросит это.
+3. Установите и откройте Sigma Monitor.
+4. Разрешите отображение поверх других приложений.
+5. Выберите нужные показатели и запустите плавающую панель.
+
+## Сборка из исходников
+
+Проект собирается через Gradle. Автоматическая сборка APK выполняется GitHub Actions workflow в каталоге `.github/workflows/`.
