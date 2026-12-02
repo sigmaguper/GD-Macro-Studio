@@ -175,7 +175,7 @@ public class MainActivity extends Activity {
     private Button button(String label) {
         Button b = new Button(this);
         b.setText(label);
-        b.setTextAllCaps(false);
+        b.setTransformationMethod(null);
         b.setTextColor(Color.WHITE);
         b.setTextSize(14);
         b.setBackground(roundBg(0xFF526DFF, 16));
