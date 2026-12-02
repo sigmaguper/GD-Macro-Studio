@@ -109,16 +109,11 @@ public class OverlayService extends Service implements Choreographer.FrameCallba
 
     private String buildText() {
         StringBuilder out = new StringBuilder();
-        if (enabled("metric_fps", true)) out.append("FPS  ").append(fps).append('
-');
-        if (enabled("metric_cpu", false)) out.append("CPU  ").append(MetricsReader.cpuUsage()).append('
-');
-        if (enabled("metric_gpu", false)) out.append("GPU  ").append(MetricsReader.gpuUsage()).append('
-');
-        if (enabled("metric_cpu_temp", false)) out.append("CPU T  ").append(MetricsReader.temperature(false)).append('
-');
-        if (enabled("metric_gpu_temp", false)) out.append("GPU T  ").append(MetricsReader.temperature(true)).append('
-');
+        if (enabled("metric_fps", true)) out.append("FPS  ").append(fps).append("\n");
+        if (enabled("metric_cpu", false)) out.append("CPU  ").append(MetricsReader.cpuUsage()).append("\n");
+        if (enabled("metric_gpu", false)) out.append("GPU  ").append(MetricsReader.gpuUsage()).append("\n");
+        if (enabled("metric_cpu_temp", false)) out.append("CPU T  ").append(MetricsReader.temperature(false)).append("\n");
+        if (enabled("metric_gpu_temp", false)) out.append("GPU T  ").append(MetricsReader.temperature(true)).append("\n");
         if (enabled("metric_ram", false)) out.append("RAM  ").append(MetricsReader.ram(this));
         String text = out.toString().trim();
         return text.isEmpty() ? "SIGMA  •  OFF" : text;
